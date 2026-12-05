@@ -883,8 +883,56 @@ svg.ig { width: 20px; height: 20px; flex: none; }
 
 <!-- ===================== LEGAL ===================== -->
 <div data-view="privacy" hidden class="legal">
-  <header class="page-head"><div class="wrap"><p class="tag">Privacy</p><h1>Privacy policy</h1></div></header>
-  <section class="sec-tight"><div class="wrap"><div class="panel"><p class="lede">Published here before launch. Questions now? <a href="#contact" style="color:var(--beam)">Contact us</a>.</p></div></div></section>
+  <header class="page-head"><div class="wrap"><p class="tag">Privacy</p><h1>Privacy policy</h1><p class="lede">Last updated: December 4, 2026</p></div></header>
+  <section class="sec-tight"><div class="wrap"><div class="panel">
+    <h3>Who we are</h3>
+    <p>CrateX ("we") makes point-of-sale software for restaurants and shops: the CrateX POS app on tablets, and the CrateX Hub web back office at app.cratexpos.com.</p>
+    <p>Business: CrateX POS, New York, NY</p>
+    <p>Privacy questions: <a href="mailto:privacy@cratexpos.com" style="color:var(--beam)">privacy@cratexpos.com</a></p>
+
+    <h3>Two kinds of people</h3>
+    <ul>
+      <li>Our business customers: store owners, managers, accountants and staff.</li>
+      <li>Their shoppers and diners, who pay at the counter.</li>
+    </ul>
+
+    <h3>What we collect</h3>
+    <ul>
+      <li><strong>Store account:</strong> business name, address, owner name, email and phone.</li>
+      <li><strong>Hub logins:</strong> email and password, plus a two-step authenticator code setup. The password is stored only as a secure hash by our login provider.</li>
+      <li><strong>Staff in the POS:</strong> name, role, a 4-digit PIN (stored only as a secure hash), and an activity log (sign-ins, sales, voids, refunds, discounts, drawer openings) so owners can see who did what.</li>
+      <li><strong>Sales records:</strong> items, prices, discounts, taxes, tips, refunds, time, and how it was paid (card or cash).</li>
+      <li><strong>Card payments:</strong> processed by Stripe. Card numbers go straight to Stripe through the card reader. CrateX never sees or stores full card numbers or CVC codes. For payouts, stores give their bank details directly to Stripe, not to us. See <a href="https://stripe.com/privacy" target="_blank" rel="noopener" style="color:var(--beam)">Stripe's privacy policy</a>.</li>
+      <li><strong>Website:</strong> if you use the contact form or email us, we keep what you send us so we can reply. The website uses no advertising or tracking cookies and no analytics.</li>
+      <li><strong>Hub:</strong> uses only the cookies needed to keep you signed in securely.</li>
+    </ul>
+
+    <h3>How we use it</h3>
+    <p>To run the POS and Hub (sales, menu, staff, reports, payouts), to keep accounts secure (two-step sign-in, activity logs, rate limits), for support, and to bill the store's CrateX plan.</p>
+    <p>We do not sell personal information and do not use it for advertising.</p>
+
+    <h3>Who can see it</h3>
+    <ul>
+      <li>Each store's data is kept separate. In the Hub, people only see stores they've been invited to, with a role the owner chooses (owner, manager or accountant).</li>
+      <li>Service providers that run CrateX for us: Supabase (database and logins), Railway (servers), Stripe (payments and payouts) and Google Firebase (delivering app updates to tablets). They handle data only to provide their service.</li>
+      <li>Others, if the law requires it.</li>
+    </ul>
+
+    <h3>Security</h3>
+    <p>Encrypted connections (HTTPS) everywhere, two-step sign-in for the Hub, hashed passwords and PINs, per-store access rules in the database, and activity logs. No system is perfectly secure. If you notice anything wrong, tell us right away.</p>
+
+    <h3>Keeping and deleting data</h3>
+    <p>We keep store data while the store uses CrateX, and after that for as long as needed for taxes, accounting and disputes. A store owner can ask us to export or delete their data. Their staff and customers can ask through the store or contact us.</p>
+
+    <h3>Your choices and rights</h3>
+    <p>You can ask to see, correct or delete your information by emailing <a href="mailto:privacy@cratexpos.com" style="color:var(--beam)">privacy@cratexpos.com</a>. We'll answer within 30 days. Some US states, such as California, give extra rights. We honor them the same way.</p>
+
+    <h3>Children</h3>
+    <p>CrateX is for businesses, not for children under 13.</p>
+
+    <h3>Changes</h3>
+    <p>When this policy changes, we'll update the "Last updated" date and tell stores about big changes.</p>
+  </div></div></section>
 </div>
 <div data-view="terms" hidden class="legal">
   <header class="page-head"><div class="wrap"><p class="tag">Terms</p><h1>Terms of service</h1></div></header>
@@ -906,7 +954,7 @@ svg.ig { width: 20px; height: 20px; flex: none; }
       </div>
       <div><h4>Product</h4><a href="#industries">Industries</a><a href="#hardware">Hardware</a><a href="#pricing">Pricing</a></div>
       <div><h4>Switch</h4><a href="#switch">Questions to ask</a><a href="#contact">Book a demo</a></div>
-      <div><h4>Company</h4><a href="#contact">Contact</a><a href="https://www.instagram.com/cratexpos/" target="_blank" rel="noopener">Instagram</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div>
+      <div><h4>Company</h4><a href="#contact">Contact</a><a href="https://www.instagram.com/cratexpos/" target="_blank" rel="noopener">Instagram</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a id="footLogin" href="https://app.cratexpos.com/login">Client login</a></div>
     </div>
     <div class="base"><span>© 2026 CrateX</span><span>New York, NY</span></div>
   </div>
@@ -941,10 +989,10 @@ svg.ig { width: 20px; height: 20px; flex: none; }
    honest "coming soon / ask us" on the site instead of a made-up value.
    ===================================================================== */
 var CONFIG = {
-  email: null,            // e.g. "hello@cratex.com"
+  email: "hello@cratexpos.com",
   phone: null,            // e.g. "(212) 555-0100"
   hours: null,            // e.g. "Every day, 8am to 11pm ET"
-  loginUrl: null,         // e.g. "https://app.cratex.com"
+  loginUrl: "https://app.cratexpos.com/login", // CrateX Hub (client back office)
   formEndpoint: null,     // e.g. a Formspree / Basin URL that accepts POST
   firstCustomer: "Cravin Crispy",
   pricing: { monthly: null, ratePct: null, perTxCents: null },  // e.g. 59, 2.7, 10
@@ -972,7 +1020,7 @@ var CONFIG = {
     else if (k === "phone") el.innerHTML = '<a href="tel:' + v.replace(/[^\d+]/g, "") + '">' + v + "</a>";
     else el.textContent = v;
   });
-  if (CONFIG.loginUrl) { var lg = $("loginLink"); lg.href = CONFIG.loginUrl; lg.hidden = false; }
+  if (CONFIG.loginUrl) { var lg = $("loginLink"); lg.href = CONFIG.loginUrl; lg.hidden = false; $("footLogin").href = CONFIG.loginUrl; } else { $("footLogin").hidden = true; }
 
   /* ---------- headline cycles Ring > Pay > Done ---------- */
   var verbs = $("verbs").children;
@@ -1135,7 +1183,12 @@ var CONFIG = {
     e.preventDefault();
     var f = e.target, note = $("formNote"); note.classList.remove("ok-note");
     if (!f.name.value.trim() || !f.business.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value)) { note.textContent = "Add your name, business and a valid email."; return; }
-    if (!CONFIG.formEndpoint) { note.textContent = "This form isn't connected yet, so nothing was sent."; return; }
+    if (!CONFIG.formEndpoint) {
+      if (!CONFIG.email) { note.textContent = "This form isn't connected yet, so nothing was sent."; return; }
+      var lines = []; Array.prototype.forEach.call(f.elements, function (el) { if (el.name && el.value && el.type !== "submit") lines.push(({name:"Name",business:"Business",email:"Email",phone:"Phone",type:"Store type",locations:"Locations",message:"Current POS"}[el.name] || el.name) + ": " + el.value); });
+      window.location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("CrateX demo request: " + f.business.value.trim()) + "&body=" + encodeURIComponent(lines.join("\n"));
+      note.textContent = "Your email app should open with this filled in. Press send there. Or email " + CONFIG.email + "."; return;
+    }
     var btn = $("f-send"); btn.disabled = true; note.textContent = "Sending…";
     fetch(CONFIG.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(f) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); note.classList.add("ok-note"); note.textContent = "Sent. We'll be in touch."; f.reset(); })
