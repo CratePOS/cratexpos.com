@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrateX Website</title>
+<meta name="description" content="CrateX: everything your counter needs, nothing it doesn't. A simple point of sale for shops, cafés, restaurants and salons.">
+<meta name="theme-color" content="#04070D">
+<link rel="icon" type="image/svg+xml" href="assets/cratex-app-icon-dark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Albert+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+
+/* Layout idea: a command deck. One ticket travels RING > FIRE > PAY > CLOSE in the hero and lights the headline as it goes;
+   glass instrument panels below. Single dark theme by choice. */
+:root {
+  color-scheme: dark;
+  --void: #04070D;
+  --deck: #0A1220;
+  --glass: rgba(132, 184, 255, .055);
+  --line: rgba(132, 184, 255, .17);
+  --ice: #EAF3FF;
+  --mute: #8798B3;
+  --beam: #7CD4FF;      /* the one loud colour */
+  --heat: #FFB45E;      /* kitchen-late signal only */
+  --display: "Unbounded", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Albert Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--void); color: var(--ice); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--beam); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(26px, 3.6vw, 44px); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; }
+h3 { font-size: 17px; font-weight: 700; letter-spacing: -.005em; line-height: 1.25; }
+p { margin: 0; }
+.tag { font: 500 12px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--beam); }
+.lede { color: var(--mute); max-width: 54ch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 600 15px/1 var(--body); padding: 16px 24px; border-radius: 999px; border: 1px solid transparent; text-decoration: none; cursor: pointer; transition: box-shadow .25s, background .2s, border-color .2s, transform .15s; }
+.btn:active { transform: translateY(1px); }
+.btn-beam { background: var(--beam); color: #03121C; box-shadow: 0 0 0 0 rgba(124, 212, 255, .5); }
+.btn-beam:hover { box-shadow: 0 0 34px -4px rgba(124, 212, 255, .75); }
+.btn-line { border-color: var(--line); color: var(--ice); background: var(--glass); }
+.btn-line:hover { border-color: var(--beam); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 30; background: rgba(4, 7, 13, .72); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 66px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand .mark { width: 28px; height: 32px; }
+.brand .word { height: 14px; width: 85px; }
+.nav nav { display: flex; align-items: center; gap: 26px; font-size: 14.5px; }
+.nav nav a { text-decoration: none; color: var(--mute); }
+.nav nav a:hover { color: var(--ice); }
+.nav .btn { padding: 11px 18px; font-size: 14px; }
+.nav nav a.btn-beam { color: #03121C; }
+@media (max-width: 760px) { .nav nav a:not(.btn) { display: none; } }
+
+/* hero */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
+  radial-gradient(52% 60% at 76% 44%, rgba(124, 212, 255, .17), transparent 70%),
+  radial-gradient(40% 50% at 8% 0%, rgba(94, 127, 166, .22), transparent 70%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px; mask-image: radial-gradient(70% 70% at 60% 40%, #000 20%, transparent 78%); -webkit-mask-image: radial-gradient(70% 70% at 60% 40%, #000 20%, transparent 78%); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-top: 64px; padding-bottom: 56px; }
+.hero h1 { font-weight: 800; font-size: clamp(46px, 7.6vw, 108px); line-height: .98; letter-spacing: -.04em; margin: 26px 0 28px; display: grid; }
+.hero h1 span { color: rgba(234, 243, 255, .2); transition: color .45s, text-shadow .45s; }
+.hero h1 span.on { color: var(--ice); text-shadow: 0 0 46px rgba(124, 212, 255, .55); }
+.hero h1 span.on i { color: var(--beam); }
+.hero h1 i { font-style: normal; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+.reactor { position: relative; aspect-ratio: 1; max-width: 560px; width: 100%; margin: 0 auto; display: grid; place-items: center; }
+.reactor svg.rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rings polygon { fill: none; stroke: var(--line); stroke-width: 1; transform-origin: center; transform-box: fill-box; }
+.rings .r1 { stroke: rgba(124, 212, 255, .5); stroke-dasharray: 3 14; animation: spin 60s linear infinite; }
+.rings .r2 { animation: spin 90s linear infinite reverse; }
+.rings .r3 { stroke-dasharray: 60 22; animation: spin 140s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.reactor .core { width: 46%; filter: drop-shadow(0 0 44px rgba(124, 212, 255, .5)) drop-shadow(0 26px 40px rgba(0, 0, 0, .6)); animation: hover 6s ease-in-out infinite; }
+@keyframes hover { 50% { transform: translateY(-9px); } }
+.chip { position: absolute; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--line); background: rgba(8, 15, 28, .78); backdrop-filter: blur(8px); font: 400 12px/1.35 var(--mono); color: var(--mute); white-space: nowrap; animation: hover 7s ease-in-out infinite; }
+.chip b { color: var(--ice); font-weight: 500; }
+.chip.c1 { top: 13%; left: 2%; animation-delay: -2s; }
+.chip.c2 { top: 30%; right: 0; animation-delay: -4s; }
+.chip.c3 { bottom: 14%; left: 8%; animation-delay: -1s; }
+.chip em { font-style: normal; color: var(--beam); }
+.chip.c3 em { color: var(--heat); }
+
+/* ticket tracker */
+.track { grid-column: 1 / -1; margin-top: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--glass); backdrop-filter: blur(10px); padding: 20px 24px 22px; display: grid; gap: 18px; }
+.track-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font: 400 12.5px/1.3 var(--mono); color: var(--mute); }
+.track-top b { color: var(--ice); font-weight: 500; }
+.rail { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); }
+.rail::before, .rail .fill { content: ""; position: absolute; left: 16.667%; top: 6px; height: 2px; border-radius: 2px; }
+.rail::before { right: 16.667%; background: var(--line); }
+.rail .fill { width: 0; background: var(--beam); box-shadow: 0 0 14px var(--beam); transition: width .7s cubic-bezier(.3, .7, .2, 1); }
+.stop { display: grid; justify-items: center; gap: 12px; font: 500 11.5px/1 var(--mono); letter-spacing: .2em; color: var(--mute); position: relative; }
+.stop::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--deck); border: 2px solid var(--line); transition: all .4s; }
+.stop.on { color: var(--ice); }
+.stop.on::before { background: var(--beam); border-color: var(--beam); box-shadow: 0 0 0 6px rgba(124, 212, 255, .16), 0 0 18px var(--beam); }
+@media (max-width: 940px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 44px; } .reactor { max-width: 400px; order: -1; } .hero h1 { margin-top: 18px; } }
+
+/* ticker */
+.ticker { border-block: 1px solid var(--line); overflow: hidden; background: var(--deck); font: 400 12.5px/1 var(--mono); color: var(--mute); }
+.ticker div { display: inline-flex; gap: 44px; padding: 15px 22px; white-space: nowrap; animation: slide 46s linear infinite; }
+.ticker b { color: var(--ice); font-weight: 500; }
+.ticker em { font-style: normal; color: var(--beam); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+section { padding: 108px 0; }
+.head { display: grid; gap: 18px; margin-bottom: 52px; max-width: 760px; }
+@media (max-width: 760px) { section { padding: 72px 0; } .head { margin-bottom: 36px; } }
+
+/* bento */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.cell { position: relative; border: 1px solid var(--line); border-radius: 20px; padding: 28px; background: linear-gradient(160deg, rgba(132, 184, 255, .09), rgba(132, 184, 255, .02) 60%); display: grid; gap: 12px; align-content: start; overflow: hidden; transition: border-color .3s; }
+.cell:hover { border-color: rgba(124, 212, 255, .55); }
+.cell p { color: var(--mute); font-size: 15.5px; }
+.cell .vis { margin-top: 14px; }
+.c-kds { grid-column: span 4; } .c-half { grid-column: span 3; } .c-menu { grid-column: span 2; } .c-pay, .c-rep, .c-staff { grid-column: span 2; }
+.kds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font: 400 12.5px/1.5 var(--mono); color: var(--mute); }
+.kds div { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px 14px; background: rgba(4, 7, 13, .6); }
+.kds b { display: flex; justify-content: space-between; color: var(--ice); font-weight: 500; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.kds b span { color: var(--beam); }
+.kds .late { border-color: rgba(255, 180, 94, .6); box-shadow: inset 0 0 26px -12px var(--heat); }
+.kds .late b span { color: var(--heat); }
+.toggles { display: grid; gap: 8px; }
+.tg { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(4, 7, 13, .6); color: var(--ice); font: 500 14.5px/1 var(--body); cursor: pointer; width: 100%; text-align: left; }
+.tg i { width: 38px; height: 22px; border-radius: 99px; background: var(--beam); position: relative; transition: background .2s; flex: none; }
+.tg i::after { content: ""; position: absolute; top: 3px; left: 19px; width: 16px; height: 16px; border-radius: 50%; background: #03121C; transition: left .2s; }
+.tg[aria-pressed="true"] { color: var(--mute); text-decoration: line-through; }
+.tg[aria-pressed="true"] i { background: #24324A; }
+.tg[aria-pressed="true"] i::after { left: 3px; background: var(--mute); }
+.tap { height: 96px; display: grid; place-items: center; position: relative; }
+.tap span { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--beam); opacity: 0; animation: ripple 3s ease-out infinite; }
+.tap span:nth-child(2) { animation-delay: 1s; } .tap span:nth-child(3) { animation-delay: 2s; }
+.tap b { font: 500 13px/1 var(--mono); color: var(--ice); background: var(--void); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; position: relative; }
+@keyframes ripple { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
+.bars { display: grid; grid-template-columns: repeat(11, 1fr); align-items: end; gap: 5px; height: 96px; }
+.bars i { background: linear-gradient(180deg, var(--beam), rgba(124, 212, 255, .12)); border-radius: 3px 3px 0 0; }
+.cap { font: 400 11.5px/1 var(--mono); color: var(--mute); display: flex; justify-content: space-between; margin-top: 8px; }
+.pins { display: flex; gap: 12px; height: 96px; align-items: center; }
+.pins i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line); }
+.pins i.f { background: var(--beam); border-color: var(--beam); box-shadow: 0 0 14px var(--beam); }
+.pins span { font: 400 12.5px/1 var(--mono); color: var(--mute); margin-left: 8px; }
+@media (max-width: 980px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cell { grid-column: span 1 !important; } .c-kds { grid-column: span 2 !important; } }
+@media (max-width: 600px) { .bento { grid-template-columns: 1fr; } .c-kds { grid-column: span 1 !important; } .kds, .kds.two { grid-template-columns: 1fr; } }
+
+.types { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0 0; padding: 0; }
+.types li { font: 400 12.5px/1 var(--mono); color: var(--ice); border: 1px solid var(--line); border-radius: 99px; padding: 9px 14px; background: var(--glass); }
+.kds small { display: block; margin-top: 8px; height: 4px; border-radius: 4px; background: rgba(132, 184, 255, .14); overflow: hidden; }
+.kds small u { display: block; height: 100%; background: var(--beam); }
+.kds .late small u { background: var(--heat); }
+.kds.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.scan { display: flex; align-items: center; gap: 18px; height: 78px; }
+.scan .code { flex: 1; max-width: 230px; height: 100%; position: relative; border-radius: 6px; overflow: hidden;
+  background: repeating-linear-gradient(90deg, var(--ice) 0 2px, transparent 2px 5px, var(--ice) 5px 9px, transparent 9px 11px, var(--ice) 11px 12px, transparent 12px 17px, var(--ice) 17px 20px, transparent 20px 24px); opacity: .9; }
+.scan .code::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--beam); box-shadow: 0 0 16px 3px var(--beam); animation: sweep 2.6s ease-in-out infinite; }
+@keyframes sweep { 50% { top: calc(100% - 2px); } }
+.scan span { font: 400 12.5px/1.5 var(--mono); color: var(--mute); }
+.scan span b { color: var(--ice); font-weight: 500; display: block; }
+.tabs { display: flex; gap: 6px; padding: 12px 14px 0; }
+.tabs button { font: 500 13px/1 var(--body); color: var(--mute); background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: 9px 14px; cursor: pointer; transition: all .2s; }
+.tabs button[aria-selected="true"] { color: #03121C; background: var(--beam); border-color: var(--beam); }
+/* register */
+.try { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
+.terminal { border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, #0E1829, #070D18); box-shadow: 0 0 90px -30px rgba(124, 212, 255, .45), 0 50px 90px -40px #000; overflow: hidden; }
+.t-bar, .t-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 18px; font: 400 12px/1.3 var(--mono); color: var(--mute); }
+.t-bar { border-bottom: 1px solid var(--line); } .t-foot { border-top: 1px solid var(--line); }
+.t-bar b, .t-foot b { color: var(--ice); font-weight: 500; } .t-bar em { font-style: normal; color: var(--beam); }
+.t-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 14px; align-content: start; }
+.key { text-align: left; background: rgba(132, 184, 255, .08); color: var(--ice); border: 1px solid transparent; border-radius: 12px; padding: 13px 13px 12px; cursor: pointer; font: 500 14.5px/1.25 var(--body); transition: border-color .15s, transform .1s, box-shadow .2s; }
+.key:hover { border-color: var(--beam); box-shadow: inset 0 0 22px -10px var(--beam); }
+.key:active { transform: scale(.97); }
+.key span { display: block; margin-top: 7px; font: 400 12.5px/1 var(--mono); color: var(--mute); }
+.ticket { border-left: 1px solid var(--line); padding: 14px 18px 18px; display: flex; flex-direction: column; min-height: 380px; font-variant-numeric: tabular-nums; }
+.ticket header { display: flex; justify-content: space-between; align-items: baseline; font: 400 12px/1 var(--mono); color: var(--mute); padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.ticket header b { font: 700 14px/1 var(--display); color: var(--ice); }
+.lines { list-style: none; margin: 0; padding: 8px 0; flex: 1; }
+.lines li { display: grid; grid-template-columns: 26px 1fr auto; gap: 6px; align-items: baseline; padding: 7px 0; font-size: 14.5px; }
+.lines li.new { animation: slip .28s ease-out; }
+@keyframes slip { from { transform: translateX(10px); opacity: .2; } }
+.lines .q { font: 400 12.5px/1 var(--mono); color: var(--beam); }
+.lines .p { font: 400 13.5px/1 var(--mono); }
+.lines .empty { color: var(--mute); font-size: 14px; }
+.sum { margin: 0; padding: 10px 0 14px; border-top: 1px dashed var(--line); display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; font-size: 13.5px; color: var(--mute); }
+.sum dt, .sum dd { margin: 0; } .sum dd { text-align: right; font: 400 13.5px/1.2 var(--mono); }
+.sum .tot { color: var(--ice); font: 700 15px/1.3 var(--display); padding-top: 5px; }
+.sum dd.tot { font: 500 19px/1.1 var(--mono); }
+.acts { display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px; }
+.acts button { font: 600 13.5px/1 var(--body); padding: 14px 8px; border-radius: 12px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ice); transition: all .2s; }
+.acts button:hover { border-color: var(--beam); }
+.acts .charge { background: var(--beam); color: #03121C; border-color: var(--beam); }
+.acts .charge.ok { background: #B9F5C9; border-color: #B9F5C9; }
+.acts button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 940px) { .try { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 560px) { .t-body { grid-template-columns: 1fr; } .ticket { border-left: 0; border-top: 1px solid var(--line); min-height: 0; } .keys { grid-template-columns: repeat(3, minmax(0, 1fr)); } .key { font-size: 13px; padding: 10px 9px; } }
+
+/* pricing + form */
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.panel { border: 1px solid var(--line); border-radius: 20px; padding: 36px; background: var(--glass); display: grid; gap: 18px; align-content: start; }
+.panel ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
+.panel li { padding: 16px 0; border-top: 1px solid var(--line); color: var(--mute); font-size: 15.5px; }
+.panel li b { display: block; color: var(--ice); font-weight: 600; margin-bottom: 2px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+label { display: grid; gap: 8px; font: 500 13px/1 var(--body); color: var(--mute); }
+form .full { grid-column: 1 / -1; }
+input, select { font: 400 16px/1.2 var(--body); color: var(--ice); background: rgba(4, 7, 13, .7); border: 1px solid var(--line); border-radius: 12px; padding: 14px; width: 100%; }
+input:focus, select:focus { outline: none; border-color: var(--beam); box-shadow: 0 0 0 4px rgba(124, 212, 255, .12); }
+form .btn { width: 100%; }
+#formNote { font-size: 14.5px; color: var(--heat); min-height: 1.5em; }
+@media (max-width: 900px) { .duo { grid-template-columns: 1fr; } .panel { padding: 26px; } }
+@media (max-width: 460px) { form { grid-template-columns: 1fr; } }
+
+footer { border-top: 1px solid var(--line); padding: 32px 0 44px; color: var(--mute); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+
+/* ===== multi-page additions ===== */
+[data-view][hidden] { display: none !important; }
+.nav nav a[aria-current="page"] { color: var(--ice); }
+.nav .login { color: var(--mute); }
+.menu-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); color: var(--ice); cursor: pointer; }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; }
+.menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
+.menu-btn span::before { top: -6px; } .menu-btn span::after { top: 6px; }
+@media (max-width: 900px) {
+  .menu-btn { display: inline-flex; }
+  .nav nav { position: absolute; top: 66px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 6px 24px 22px; background: rgba(4, 7, 13, .97); border-bottom: 1px solid var(--line); }
+  .nav.open nav { display: flex; }
+  .nav nav a:not(.btn) { display: block; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .nav nav .btn { margin-top: 16px; }
+}
+
+/* hero with live register */
+.hero .wrap.hero-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 48px; padding-top: 60px; padding-bottom: 64px; }
+.hero h1 { font-size: clamp(46px, 6.6vw, 98px); margin: 22px 0 22px; }
+.pick { margin-top: 30px; display: grid; gap: 12px; }
+.pick > span { font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: 500 14px/1 var(--body); color: var(--ice); background: var(--glass); border: 1px solid var(--line); border-radius: 99px; padding: 11px 15px; cursor: pointer; transition: all .2s; }
+.chips button:hover { border-color: var(--beam); }
+.chips button[aria-pressed="true"] { background: var(--beam); color: #03121C; border-color: var(--beam); }
+.t-note { margin-top: 12px; text-align: center; font: 400 12.5px/1.4 var(--mono); color: var(--mute); }
+@media (max-width: 1000px) { .hero .wrap.hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+/* page heads + grids */
+.page-head { padding: 80px 0 36px; position: relative; isolation: isolate; }
+.page-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 80% at 85% 0%, rgba(124, 212, 255, .13), transparent 70%); }
+.page-head h1 { font-weight: 800; font-size: clamp(36px, 5.4vw, 70px); line-height: 1.02; letter-spacing: -.035em; margin: 18px 0 18px; max-width: 16ch; }
+.page-head .lede { font-size: 18px; }
+.sec-tight { padding-top: 24px; }
+#system.sec-tight { padding-top: 96px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 980px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+.cell ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; color: var(--mute); font-size: 15px; }
+.cell ul li { display: grid; grid-template-columns: 14px 1fr; gap: 8px; align-items: baseline; }
+.cell ul li::before { content: ""; width: 6px; height: 6px; background: var(--beam); transform: rotate(45deg) translateY(-2px); }
+.cell .go { justify-self: start; margin-top: 10px; padding: 12px 18px; font-size: 14px; }
+.cell .big-n { font: 500 12px/1 var(--mono); letter-spacing: .2em; color: var(--beam); }
+
+/* why */
+.why h3 { font-size: 19px; }
+
+/* industries */
+.ind .cell { gap: 14px; }
+.ind .cell h3 { font-size: 20px; }
+.ind .sample { font: 400 12.5px/1.6 var(--mono); color: var(--mute); border-top: 1px dashed var(--line); padding-top: 12px; }
+.ind .sample b { color: var(--ice); font-weight: 500; }
+
+/* pricing */
+.plan .price-big { font: 800 clamp(38px, 4.6vw, 60px)/1 var(--display); letter-spacing: -.03em; }
+.plan .price-big small { font: 500 15px/1.4 var(--body); color: var(--mute); letter-spacing: 0; display: block; margin-top: 10px; }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.calc form { margin: 0; }
+.calc .hint { grid-column: 1 / -1; font: 400 12.5px/1.5 var(--mono); color: var(--mute); }
+.out { display: grid; gap: 0; }
+.out div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); color: var(--mute); font-size: 15px; }
+.out div:first-child { border-top: 0; }
+.out b { font: 500 17px/1 var(--mono); color: var(--ice); font-variant-numeric: tabular-nums; }
+.out .total b { font: 700 28px/1 var(--display); letter-spacing: -.02em; }
+.out .us { margin-top: 10px; padding: 18px; border: 1px solid rgba(124, 212, 255, .4); border-radius: 14px; background: rgba(124, 212, 255, .06); color: var(--ice); display: block; font-size: 15px; line-height: 1.5; }
+.out .us b { font: 700 22px/1.2 var(--display); display: block; margin-top: 6px; }
+@media (max-width: 900px) { .calc { grid-template-columns: 1fr; } }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--glass); }
+.tbl table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.tbl th, .tbl td { text-align: left; padding: 18px 22px; border-top: 1px solid var(--line); vertical-align: top; font-size: 15px; line-height: 1.5; }
+.tbl thead th { border-top: 0; font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--beam); padding-top: 20px; padding-bottom: 16px; }
+.tbl td { color: var(--mute); }
+.tbl td:first-child { color: var(--ice); font-weight: 600; width: 30%; }
+.tbl td:last-child { color: var(--ice); width: 26%; }
+.tbl td a { color: var(--beam); }
+
+/* steps */
+.steps { counter-reset: s; }
+.steps .cell::before { counter-increment: s; content: "0" counter(s); font: 500 12px/1 var(--mono); letter-spacing: .2em; color: var(--beam); }
+
+/* faq */
+.faq { display: grid; gap: 10px; max-width: 880px; }
+.faq details { border: 1px solid var(--line); border-radius: 16px; background: var(--glass); padding: 0 22px; transition: border-color .2s; }
+.faq details[open] { border-color: rgba(124, 212, 255, .4); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 0; font: 600 16.5px/1.35 var(--body); display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--beam); font: 500 20px/1 var(--mono); flex: none; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding: 0 0 20px; color: var(--mute); max-width: 68ch; }
+
+/* hardware */
+.hw svg.ic { width: 54px; height: 54px; color: var(--beam); }
+.hw .models { font: 400 13px/1.5 var(--mono); color: var(--mute); border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 4px; }
+.hw .models b { color: var(--ice); font-weight: 500; }
+
+/* contact */
+.contact-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
+.contact-list li { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid var(--line); }
+.contact-list span { font: 500 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--beam); }
+.contact-list b { font-weight: 500; color: var(--ice); }
+.contact-list a { color: var(--ice); }
+textarea { font: 400 16px/1.4 var(--body); color: var(--ice); background: rgba(4, 7, 13, .7); border: 1px solid var(--line); border-radius: 12px; padding: 14px; width: 100%; min-height: 110px; resize: vertical; }
+textarea:focus { outline: none; border-color: var(--beam); box-shadow: 0 0 0 4px rgba(124, 212, 255, .12); }
+.ok-note { color: #B9F5C9 !important; }
+
+/* cta band */
+.band { border: 1px solid var(--line); border-radius: 24px; padding: 48px; background: radial-gradient(60% 120% at 100% 0%, rgba(124, 212, 255, .16), transparent 70%), var(--glass); display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; flex-wrap: wrap; }
+.band h2 { max-width: 18ch; }
+.band .cta { margin-top: 0; }
+@media (max-width: 600px) { .band { padding: 30px 24px; } }
+
+/* legal */
+.legal .panel { max-width: 760px; }
+
+/* footer */
+footer .wrap { display: block; }
+footer .foot { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+footer .foot h4 { margin: 0 0 12px; font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--beam); }
+footer .foot a { display: block; text-decoration: none; color: var(--mute); padding: 5px 0; }
+footer .foot a:hover { color: var(--ice); }
+footer .foot p { margin-top: 14px; max-width: 34ch; }
+footer .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+@media (max-width: 800px) { footer .foot { grid-template-columns: 1fr 1fr; } footer .foot > div:first-child { grid-column: 1 / -1; } }
+
+
+/* ===== v4: photos, big logo, less text ===== */
+.hero .wrap.v4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-top: 56px; padding-bottom: 72px; }
+.hero .wrap.v4 .lede { font-size: 19px; max-width: 30ch; }
+.hero h1 { font-size: clamp(50px, 7.4vw, 112px); }
+@media (max-width: 940px) { .hero .wrap.v4 { grid-template-columns: 1fr; } }
+
+.photos { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-auto-rows: clamp(260px, 26vw, 400px); gap: 12px; padding: 0 12px; }
+.photos figure { margin: 0; position: relative; border-radius: 20px; overflow: hidden; background: var(--deck); }
+.photos img, .icard img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photos figcaption { position: absolute; left: 16px; bottom: 16px; font: 500 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ice); background: rgba(4, 7, 13, .62); backdrop-filter: blur(8px); border: 1px solid var(--line); padding: 9px 13px; border-radius: 99px; }
+@media (max-width: 760px) { .photos { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; } .photos figure:first-child { grid-column: 1 / -1; grid-row: span 1; } }
+@media (max-width: 600px) { .reactor .chip.c2 { top: 8%; right: 0; } .reactor .chip.c1 { top: 4%; } .reactor .core { width: 40%; } }
+
+.center { text-align: center; justify-items: center; margin-left: auto; margin-right: auto; }
+.try-wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 20px; }
+.try-wrap .chips { justify-content: center; }
+
+.feat4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.feat4 .wide { grid-column: span 2; }
+.cell.photo { min-height: 360px; align-content: end; background-size: cover; background-position: center; border-color: rgba(132, 184, 255, .22); }
+.cell.photo h3 { font-size: 24px; }
+.cell.photo p { color: #C5D2E6; }
+.cell h3.big { font-size: 22px; }
+@media (max-width: 900px) { .feat4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .feat4 { grid-template-columns: 1fr; } .feat4 .wide { grid-column: auto; } .cell.photo { min-height: 280px; } }
+
+.icards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.icard { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--deck); display: grid; grid-template-rows: auto 1fr; transition: border-color .25s, transform .25s; }
+.icard:hover { border-color: rgba(124, 212, 255, .5); transform: translateY(-3px); }
+.icard figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; }
+.icard .body { padding: 20px 22px 22px; display: grid; gap: 12px; align-content: start; }
+.icard h3 { font-size: 19px; }
+.icard p { color: var(--mute); font-size: 15px; }
+.icard ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; color: var(--mute); font-size: 14.5px; }
+.icard ul li::before { content: "\2014\00a0"; color: var(--beam); }
+.icard .go { justify-self: start; padding: 11px 16px; font-size: 14px; }
+@media (max-width: 900px) { .icards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .icards { grid-template-columns: 1fr; } }
+
+.band p { color: var(--mute); margin-top: 10px; }
+.qa2 { display: grid; border: 1px solid var(--line); border-radius: 20px; background: var(--glass); overflow: hidden; }
+.qa2 div { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; padding: 20px 26px; border-top: 1px solid var(--line); align-items: baseline; }
+.qa2 div:first-child { border-top: 0; }
+.qa2 b { font-weight: 600; }
+.qa2 span { color: var(--mute); }
+.qa2 span.yes { color: var(--ice); }
+.qa2 a { color: var(--beam); }
+@media (max-width: 640px) { .qa2 div { grid-template-columns: 1fr; gap: 6px; } }
+.reactor .chip { font-size: 12.5px; }
+/* ===== scattered photos ===== */
+.scatter-sec { padding: 40px 0 24px; overflow: hidden; }
+.scatter { position: relative; max-width: 1240px; height: 760px; margin: 0 auto; }
+.sc { position: absolute; margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 70px -30px rgba(0,0,0,.85); background: var(--deck); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; animation: drift 9s ease-in-out infinite alternate; }
+.sc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc figcaption { position: absolute; left: 12px; bottom: 12px; font: 500 11px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ice); background: rgba(4,7,13,.62); backdrop-filter: blur(8px); border: 1px solid var(--line); padding: 8px 11px; border-radius: 99px; }
+.sc:hover { transform: rotate(0deg) scale(1.04) !important; z-index: 5; box-shadow: 0 40px 90px -30px rgba(124,212,255,.35); }
+.s1 { left: 2%; top: 60px; width: 36%; aspect-ratio: 4 / 3; transform: rotate(-3deg); animation-delay: -1s; }
+.s2 { left: 41%; top: 0; width: 22%; aspect-ratio: 4 / 5; transform: rotate(2.5deg); animation-delay: -4s; }
+.s3 { right: 3%; top: 90px; width: 29%; aspect-ratio: 3 / 2; transform: rotate(3.5deg); animation-delay: -2s; }
+.s4 { left: 16%; top: 420px; width: 27%; aspect-ratio: 3 / 2; transform: rotate(2deg); animation-delay: -6s; }
+.s5 { right: 13%; top: 400px; width: 33%; aspect-ratio: 16 / 10; transform: rotate(-2.5deg); animation-delay: -3s; }
+@keyframes drift { from { translate: 0 -6px; } to { translate: 0 8px; } }
+@media (max-width: 760px) {
+  .scatter { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 16px; }
+  .sc { position: relative; inset: auto !important; width: auto !important; aspect-ratio: 1 / 1 !important; }
+  .s1 { grid-column: 1 / -1; aspect-ratio: 16 / 10 !important; }
+  .s2, .s5 { transform: rotate(-1.5deg); } .s3, .s4 { transform: rotate(1.5deg); }
+}
+/* ===== brand mark section ===== */
+.brandmark { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 96px; }
+.brandmark .reactor { max-width: 520px; }
+.bm-copy h2 { margin: 14px 0; max-width: 16ch; }
+@media (max-width: 900px) { .brandmark { grid-template-columns: 1fr; } .brandmark .reactor { max-width: 380px; } }
+@media (prefers-reduced-motion: reduce) { .sc { animation: none; } }
+
+/* ===== video-style hero ===== */
+.vhero { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(600px, 86vh, 880px); display: flex; align-items: center; background: radial-gradient(60% 80% at 78% 50%, rgba(124,212,255,.16), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(47,91,208,.18), transparent 70%), var(--void); }
+.vhero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--void) 0%, rgba(4,7,13,.85) 34%, rgba(4,7,13,0) 58%), linear-gradient(0deg, var(--void) 0%, transparent 22%); }
+.vhero-copy { position: relative; z-index: 2; width: 100%; padding-top: 56px; padding-bottom: 56px; }
+.vhero-copy h1 { font-weight: 800; font-size: clamp(50px, 7.2vw, 110px); line-height: .98; letter-spacing: -.04em; margin: 22px 0; display: grid; }
+.vhero-copy h1 span { color: rgba(234,243,255,.2); transition: color .45s, text-shadow .45s; }
+.vhero-copy h1 span.on { color: var(--ice); text-shadow: 0 0 46px rgba(124,212,255,.55); }
+.vhero-copy h1 span.on i { color: var(--beam); }
+.vhero-copy h1 i { font-style: normal; }
+.vhero-copy .lede { font-size: 19px; max-width: 30ch; }
+.works { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.works span { color: var(--ice); border: 1px solid var(--line); border-radius: 99px; padding: 8px 12px; background: var(--glass); letter-spacing: .08em; }
+.vhero-media { position: absolute; z-index: 0; top: 0; bottom: 0; right: max(0px, calc((100vw - 1220px) / 2 - 40px)); width: min(58vw, 720px); display: flex; align-items: center; justify-content: center; }
+.vframe { position: relative; height: 118%; aspect-ratio: 934 / 1400; animation: vpush 14s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+.vphoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: radial-gradient(closest-side at 54% 46%, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side at 54% 46%, #000 62%, transparent 100%); }
+@keyframes vpush { from { transform: translate(0, 1.5%) scale(1) rotate(0deg); } to { transform: translate(-1.5%, -1.5%) scale(1.06) rotate(-1.2deg); } }
+.vscreen { position: absolute; left: 0; top: 0; width: 300px; height: 760px; transform-origin: 0 0; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #0C1830, #050A14 70%); box-shadow: inset 0 0 0 1px rgba(124,212,255,.25), 0 0 60px rgba(124,212,255,.35); color: var(--ice); font-family: var(--body); }
+.vs-top { display: flex; justify-content: space-between; padding: 26px 24px 0; font: 500 13px/1 var(--mono); letter-spacing: .18em; color: var(--mute); }
+.vs-top span:first-child { color: var(--beam); }
+.vs-stage { position: absolute; inset: 70px 24px 40px; display: flex; flex-direction: column; opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .5s; }
+.vs-stage.on { opacity: 1; transform: none; }
+.vs-stage[data-s="1"], .vs-stage[data-s="2"] { align-items: center; justify-content: center; text-align: center; gap: 22px; }
+.vs-label { margin: 18px 0 18px; font: 500 14px/1 var(--mono); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
+.vs-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; font-size: 21px; }
+.vs-lines li { display: flex; justify-content: space-between; }
+.vs-lines b { font: 500 19px/1.2 var(--mono); }
+.vs-total { margin: 26px 0 0; padding-top: 20px; border-top: 1px dashed rgba(124,212,255,.3); display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; color: var(--mute); }
+.vs-total b { font: 700 40px/1 var(--display); color: var(--ice); letter-spacing: -.02em; }
+.vs-tap { position: relative; margin: auto auto 0; width: 132px; height: 132px; display: grid; place-items: center; color: var(--beam); }
+.vs-tap svg { width: 58px; height: 58px; }
+.vs-tap i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--beam); opacity: 0; animation: vring 2.4s ease-out infinite; }
+.vs-tap i:nth-child(2) { animation-delay: .8s; } .vs-tap i:nth-child(3) { animation-delay: 1.6s; }
+@keyframes vring { 0% { transform: scale(.45); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+.vs-hint { margin: 14px 0 0; text-align: center; font: 500 15px/1.3 var(--mono); letter-spacing: .08em; color: var(--mute); }
+.vs-spin { width: 84px; height: 84px; border-radius: 50%; border: 4px solid rgba(124,212,255,.18); border-top-color: var(--beam); animation: vspin .8s linear infinite; }
+@keyframes vspin { to { transform: rotate(360deg); } }
+.vs-ok { width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; color: #03121C; background: #B9F5C9; box-shadow: 0 0 60px rgba(185,245,201,.55); }
+.vs-ok svg { width: 64px; height: 64px; }
+.vs-big { margin: 0; font: 800 54px/1 var(--display); letter-spacing: -.03em; }
+.vs-sweep { position: absolute; inset: -40% -60%; background: linear-gradient(105deg, transparent 42%, rgba(191,233,255,.14) 50%, transparent 58%); animation: vsweep 7s ease-in-out infinite; pointer-events: none; }
+@keyframes vsweep { 0%, 60% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+@media (max-width: 900px) {
+  .vhero { flex-direction: column; align-items: stretch; min-height: 0; }
+  .vhero::after { background: linear-gradient(0deg, var(--void) 0%, transparent 30%); }
+  .vhero-media { position: relative; right: auto; width: 100%; height: 520px; order: -1; }
+  .vframe { height: 108%; }
+  .vhero-copy { padding-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .vframe, .vs-sweep, .vs-tap i, .vs-spin { animation: none !important; } }
+
+.core3d { position: absolute; inset: 4%; display: grid; place-items: center; }
+.core3d canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.core3d canvas:active { cursor: grabbing; }
+.core3d .core { position: absolute; width: 46%; }
+.core3d.live .core { display: none; }
+.pieces { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+.pieces ol { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 4px; counter-reset: pc; }
+.pieces li { display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 16px 18px; border-radius: 16px; border: 1px solid transparent; transition: border-color .25s, background .25s; cursor: default; }
+.pieces li::before { counter-increment: pc; content: "0" counter(pc); grid-row: span 2; font: 500 12px/1.6 var(--mono); letter-spacing: .18em; color: var(--beam); }
+.pieces li b { font: 700 18px/1.3 var(--display); letter-spacing: -.01em; }
+.pieces li span { color: var(--mute); font-size: 15px; }
+.pieces li.on { border-color: rgba(124, 212, 255, .45); background: var(--glass); }
+.stage { position: relative; aspect-ratio: 1; max-width: 600px; width: 100%; margin: 0 auto; border-radius: 28px; border: 1px solid var(--line); background: radial-gradient(60% 60% at 50% 45%, rgba(124, 212, 255, .14), transparent 70%), var(--deck); overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage .tag3d { position: absolute; transform: translate(-50%, -50%); font: 500 11.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ice); background: rgba(4, 7, 13, .72); border: 1px solid var(--line); padding: 8px 11px; border-radius: 99px; white-space: nowrap; pointer-events: none; transition: border-color .25s, color .25s; }
+.stage .tag3d.on { border-color: var(--beam); color: var(--beam); }
+.stage .fallback { position: absolute; inset: 22%; }
+.stage.live .fallback { display: none; }
+@media (max-width: 900px) { .pieces { grid-template-columns: 1fr; } }
+svg.ig { width: 20px; height: 20px; flex: none; }
+.ig-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.ig-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; background: var(--glass); }
+.ig-strip h2 { font-size: clamp(22px, 2.6vw, 32px); }
+.ig-strip .ig-link { color: #03121C; }
+.social { display: flex; gap: 10px; margin-top: 16px; }
+.social a { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); color: var(--ice); background: var(--glass); padding: 0 !important; }
+.social a:hover { border-color: var(--beam); color: var(--beam); }
+.owners { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.owner { position: relative; border-radius: 22px; overflow: hidden; min-height: 440px; border: 1px solid var(--line); display: flex; align-items: flex-end; }
+.owner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.owner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(4,7,13,.92)); }
+.owner div { position: relative; z-index: 1; padding: 24px; display: grid; gap: 6px; }
+.owner b { font: 700 20px/1.2 var(--display); letter-spacing: -.01em; }
+.owner span { color: #C5D2E6; font-size: 15px; }
+@media (max-width: 900px) { .owners { grid-template-columns: 1fr; } .owner { min-height: 340px; } }
+.spot { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; }
+.spot .tall { border-radius: 24px; overflow: hidden; border: 1px solid var(--line); min-height: 520px; position: relative; }
+.spot .tall img, .spot .wide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.spot .col { display: grid; gap: 16px; grid-template-rows: 1fr auto; }
+.spot .wide { border-radius: 24px; overflow: hidden; border: 1px solid var(--line); position: relative; min-height: 300px; }
+.spot .note { position: absolute; left: 22px; bottom: 22px; right: 22px; font: 700 clamp(20px, 2.2vw, 28px)/1.15 var(--display); letter-spacing: -.02em; text-shadow: 0 4px 30px rgba(0,0,0,.7); }
+@media (max-width: 900px) { .spot { grid-template-columns: 1fr; } .spot .tall { min-height: 420px; } }
+.hw-hero { border-radius: 24px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 3 / 2; max-height: 560px; width: 100%; margin-bottom: 16px; }
+.hw-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.mosaic { display: grid; grid-template-columns: 1.6fr 1fr 1fr; grid-template-rows: repeat(2, clamp(190px, 19vw, 290px)); gap: 12px; padding: 0 12px; }
+.mosaic figure { margin: 0; position: relative; border-radius: 20px; overflow: hidden; background: var(--deck); }
+.mosaic figure:first-child { grid-row: span 2; }
+.mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mosaic figcaption { position: absolute; left: 14px; bottom: 14px; font: 500 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ice); background: rgba(4, 7, 13, .62); backdrop-filter: blur(8px); border: 1px solid var(--line); padding: 9px 13px; border-radius: 99px; }
+@media (max-width: 760px) { .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 220px repeat(2, 150px); } .mosaic figure:first-child { grid-column: 1 / -1; grid-row: auto; } }
+
+.lean { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.lean .pic { border-radius: 24px; overflow: hidden; min-height: 420px; position: relative; border: 1px solid var(--line); }
+.lean .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lean .pic span { position: absolute; left: 22px; bottom: 22px; font: 700 clamp(22px, 2.4vw, 32px)/1.1 var(--display); letter-spacing: -.02em; max-width: 14ch; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+.lists { display: grid; gap: 16px; }
+.lists .panel { padding: 28px 30px; gap: 4px; }
+.lists ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.lists li { display: flex; gap: 14px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.lists li:first-child { border-top: 0; }
+.lists .yes li::before { content: "\2713"; color: var(--beam); font-weight: 700; }
+.lists .no li { color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(135, 152, 179, .5); }
+.lists .no li::before { content: "\2715"; color: #5B6B85; text-decoration: none; display: inline-block; }
+.lists .no { background: transparent; }
+@media (max-width: 900px) { .lean { grid-template-columns: 1fr; } .lean .pic { min-height: 300px; } }
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="cx-lid" gradientUnits="userSpaceOnUse" x1="-55" y1="-85" x2="45" y2="-15"><stop offset="0" stop-color="#BFE9FF"/><stop offset="1" stop-color="#6FB6E6"/></linearGradient>
+    <symbol id="cx-mark" viewBox="-90 -102 180 204"><path d="M0.00 -100.00 L-83.07 -52.04 L0.00 -4.08 L83.07 -52.04 Z" fill="url(#cx-lid)"/><path d="M-86.60 -37.92 L-86.60 26.91 L-86.55 28.90 L-86.40 30.89 L-86.16 32.87 L-85.81 34.83 L-85.37 36.78 L-84.83 38.70 L-84.19 40.59 L-83.46 42.44 L-82.87 43.76 L-14.00 4.00 Z M83.46 42.44 L84.19 40.59 L84.83 38.70 L85.37 36.78 L85.81 34.83 L86.16 32.87 L86.40 30.89 L86.55 28.90 L86.60 26.91 L86.60 -37.92 L14.00 4.00 L82.87 43.76 Z M-74.80 55.27 L-73.07 56.90 L-71.54 58.18 L-69.95 59.38 L-68.30 60.51 L-66.60 61.55 L0.00 100.00 L66.60 61.55 L68.30 60.51 L69.95 59.38 L71.54 58.18 L73.07 56.90 L74.80 55.27 L0.00 12.08 Z" fill="#EAF3FF"/></symbol>
+    <symbol id="cx-word" viewBox="0 -87 536 88"><path d="M46.56 1.47Q36.61 1.47 28.07 -1.78Q19.53 -5.04 13.27 -11.06Q7.00 -17.08 3.50 -25.19Q0.00 -33.29 0.00 -43.00Q0.00 -52.71 3.50 -60.81Q7.00 -68.92 13.33 -74.94Q19.66 -80.96 28.13 -84.22Q36.61 -87.47 46.69 -87.47Q57.87 -87.47 66.90 -83.60Q75.93 -79.73 82.07 -72.24L69.29 -60.45Q64.87 -65.48 59.46 -68.00Q54.06 -70.52 47.67 -70.52Q41.65 -70.52 36.61 -68.55Q31.57 -66.59 27.89 -62.90Q24.20 -59.22 22.18 -54.18Q20.15 -49.14 20.15 -43.00Q20.15 -36.86 22.18 -31.82Q24.20 -26.78 27.89 -23.10Q31.57 -19.41 36.61 -17.45Q41.65 -15.48 47.67 -15.48Q54.06 -15.48 59.46 -18.00Q64.87 -20.52 69.29 -25.68L82.07 -13.88Q75.93 -6.39 66.90 -2.46Q57.87 1.47 46.56 1.47Z M98.65 0.00V-86.00H135.39Q153.33 -86.00 163.28 -77.71Q173.23 -69.41 173.23 -54.79Q173.23 -45.21 168.68 -38.27Q164.14 -31.33 155.78 -27.64Q147.43 -23.96 135.88 -23.96H109.71L118.56 -32.68V0.00ZM153.33 0.00 131.83 -31.21H153.08L174.83 0.00ZM118.56 -30.47 109.71 -39.81H134.77Q143.99 -39.81 148.53 -43.80Q153.08 -47.79 153.08 -54.79Q153.08 -61.92 148.53 -65.85Q143.99 -69.78 134.77 -69.78H109.71L118.56 -79.24Z M181.95 -0.00 L220.28 -86.00 L239.94 -86.00 L278.39 -0.00 L257.51 -0.00 L229.98 -66.45 L202.35 -0.00 Z M309.48 0.00V-69.78H281.96V-86.00H356.90V-69.78H329.38V0.00Z M371.89 0.00V-86.00H436.88V-70.03H391.67V-15.97H438.48V0.00ZM390.19 -35.87V-51.35H431.60V-35.87Z M448.80 0.00 485.78 -50.99V-36.49L450.39 -86.00H473.00L497.45 -51.48L487.99 -51.35L512.07 -86.00H533.69L498.55 -37.35V-51.60L535.78 0.00H512.81L487.50 -36.49H496.59L471.65 0.00Z" fill="#EAF3FF"/></symbol>
+  </defs>
+</svg>
+
+<div class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="CrateX home">
+      <svg class="mark" aria-hidden="true"><use href="#cx-mark"/></svg>
+      <svg class="word" aria-hidden="true"><use href="#cx-word" width="100%" height="100%"/></svg>
+    </a>
+    <nav aria-label="Main" id="mainNav">
+      <a href="#industries">Industries</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#switch">Switch</a>
+      <a href="#contact">Contact</a>
+      <a class="login" id="loginLink" href="#" hidden>Log in</a>
+      <a class="btn btn-beam" href="#contact">Book a demo</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+  </div>
+</div>
+
+<main>
+
+<!-- ===================== HOME ===================== -->
+<div data-view="home">
+  <header class="vhero">
+    <div class="vhero-media" aria-hidden="true">
+      <div class="vframe" id="vframe">
+        <img src="img/smart-terminal.jpg" alt="" class="vphoto">
+        <div class="vscreen" id="vscreen">
+          <div class="vs-top"><span>CRATEX</span><span id="vsClock">Register 1</span></div>
+          <div class="vs-stage" data-s="0">
+            <p class="vs-label">Sale #0294</p>
+            <ul class="vs-lines"><li><span>2 × Latte</span><b>9.50</b></li><li><span>1 × Croissant</span><b>3.95</b></li><li><span>1 × Cold brew</span><b>4.25</b></li></ul>
+            <p class="vs-total"><span>Total</span><b>$19.27</b></p>
+            <div class="vs-tap"><i></i><i></i><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg></div>
+            <p class="vs-hint">Tap, insert or swipe</p>
+          </div>
+          <div class="vs-stage" data-s="1"><div class="vs-spin"></div><p class="vs-hint">Processing</p></div>
+          <div class="vs-stage" data-s="2">
+            <div class="vs-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <p class="vs-big">$19.27</p><p class="vs-hint">Approved · receipt sent</p>
+          </div>
+          <div class="vs-sweep"></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap vhero-copy">
+      <p class="tag">Point of sale, minus the extras</p>
+      <h1 id="verbs"><span class="on">Sell<i>.</i></span><span>Get paid<i>.</i></span><span>Go home<i>.</i></span></h1>
+      <p class="lede">Everything your counter needs. Nothing it doesn't.</p>
+      <div class="cta">
+        <a class="btn btn-beam" href="#contact">Book a demo</a>
+        <button class="btn btn-line" type="button" id="goTry">Try the register</button>
+      </div>
+      <p class="works">Runs on Stripe readers <span>S700</span><span>M2</span><span>Tap to Pay</span></p>
+    </div>
+  </header>
+
+  <section class="scatter-sec" aria-label="CrateX at work">
+    <div class="scatter">
+      <figure class="sc s1"><img src="img/food.jpg" alt="Crispy chicken sandwich and fries, kitchen order screen behind" loading="lazy"><figcaption>Restaurants</figcaption></figure>
+      <figure class="sc s2"><img src="img/phone-tap.jpg" alt="Customer paying by tapping their phone to the cashier's phone" loading="lazy"><figcaption>Tap to pay</figcaption></figure>
+      <figure class="sc s3"><img src="img/bakery.jpg" alt="Bakery worker handing a bag of pastries across the counter" loading="lazy"><figcaption>Bakeries</figcaption></figure>
+      <figure class="sc s4"><img src="img/retail.jpg" alt="Boutique checkout counter with a register and card reader" loading="lazy"><figcaption>Retail</figcaption></figure>
+      <figure class="sc s5"><img src="img/pizza.jpg" alt="Pizza on a peel beside a register, wood oven glowing behind" loading="lazy"><figcaption>Pizzerias</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><p class="tag">Just what you need</p><h2>Big-chain POS is built for big chains.</h2><p class="lede">CrateX is built for your counter. The tools you use every day, and none of the weight.</p></div>
+      <div class="lean">
+        <div class="pic"><img src="img/hw-future.jpg" alt="Register screen, glass card reader and receipt printer on a navy background" loading="lazy"><span>A screen, a reader, a printer. That's the setup.</span></div>
+        <div class="lists">
+          <div class="panel yes"><p class="tag">You get</p><ul>
+            <li>A fast register</li><li>Card, tap and cash</li><li>Stock that counts itself</li><li>Orders to the kitchen</li><li>Staff PINs</li><li>Daily sales reports</li>
+          </ul></div>
+          <div class="panel no"><p class="tag" style="color:var(--mute)">You skip</p><ul>
+            <li>Enterprise add-ons you'll never open</li><li>Settings built for 500 locations</li><li>Bundles you pay for and don't use</li><li>A training day to ring one sale</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tryReg">
+    <div class="wrap try-wrap">
+      <div class="head center" style="margin-bottom:6px">
+        <p class="tag">Try it</p>
+        <h2>Pick a store. Ring a sale.</h2>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Store type"></div>
+      <div class="terminal" id="terminal" aria-label="Interactive CrateX register demo">
+        <div class="t-bar"><span><b>CrateX</b> · <span id="storeName">Retail</span> · Register 1</span><em>● Live demo</em></div>
+        <div class="t-body">
+          <div class="keys" id="keys"></div>
+          <div class="ticket">
+            <header><b id="ordNo">Sale #0294</b><span>Counter</span></header>
+            <ul class="lines" id="lines"></ul>
+            <dl class="sum">
+              <dt>Subtotal</dt><dd id="sub">$0.00</dd>
+              <dt>Sample tax 8.875%</dt><dd id="tax">$0.00</dd>
+              <dt class="tot">Total</dt><dd class="tot" id="tot">$0.00</dd>
+            </dl>
+            <div class="acts">
+              <button type="button" id="fire">Hold sale</button>
+              <button type="button" class="charge" id="charge">Charge</button>
+            </div>
+          </div>
+        </div>
+        <div class="t-foot"><span><b id="open">3</b> <span id="openLbl">sales on hold</span></span><span id="status">Ready</span></div>
+      </div>
+      <p class="t-note">Sample catalog. No real payment.</p>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="head"><p class="tag">The system</p><h2>Everything at the counter.</h2></div>
+      <div class="feat4">
+        <div class="cell wide">
+          <h3 class="big">Card, tap or cash</h3><p>On Stripe readers. Paid out to your bank.</p>
+          <div class="tap vis"><span></span><span></span><span></span><b>Tap to pay</b></div>
+        </div>
+        <div class="cell">
+          <h3 class="big">Stock counts itself</h3><p>Low items glow before you run out.</p>
+          <div class="kds vis" style="grid-template-columns:1fr">
+            <div class="late"><b>Canvas tote <span>3 left</span></b><small><u style="width:9%"></u></small></div>
+            <div><b>House blend <span>24</span></b><small><u style="width:60%"></u></small></div>
+            <div><b>Ceramic mug <span>41</span></b><small><u style="width:88%"></u></small></div>
+          </div>
+        </div>
+        <div class="cell">
+          <h3 class="big">See what sold</h3><p>Your day in one screen.</p>
+          <div class="vis">
+            <div class="bars"><i style="height:22%"></i><i style="height:58%"></i><i style="height:96%"></i><i style="height:74%"></i><i style="height:38%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:88%"></i><i style="height:100%"></i><i style="height:66%"></i><i style="height:34%"></i></div>
+            <div class="cap"><span>11a</span><span>Sample day</span><span>9p</span></div>
+          </div>
+        </div>
+        <div class="cell photo wide" style="background-image:linear-gradient(180deg, rgba(4,7,13,0) 30%, rgba(4,7,13,.92)), url(img/kitchen.jpg)">
+          <h3>Straight to the kitchen</h3><p>Rung in, on the screen, on the plate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="head"><p class="tag">Industries</p><h2>Built for your kind of store.</h2></div>
+      <div class="icards" id="homeInd"></div>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="ig-strip" style="margin-bottom:96px">
+        <div><p class="tag">Instagram</p><h2>Follow @cratexpos</h2><p style="color:var(--mute);margin-top:8px">New features and stores running CrateX.</p></div>
+        <a class="btn btn-beam ig-link" href="https://www.instagram.com/cratexpos/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Follow on Instagram</a>
+      </div>
+      <div class="brandmark">
+        <div class="bm-copy">
+          <p class="tag">CrateX</p>
+          <h2>Made in New York. Built for your counter.</h2>
+          <p class="lede">One system for the register, payments, stock and reports. Live at <span data-cfg="firstCustomer">a New York restaurant</span>.</p>
+        </div>
+        <div class="reactor" aria-hidden="true">
+          <svg class="rings" viewBox="-300 -300 600 600">
+            <polygon class="r3" points="0,-280 242.5,-140 242.5,140 0,280 -242.5,140 -242.5,-140"/>
+            <polygon class="r2" points="0,-230 199.2,-115 199.2,115 0,230 -199.2,115 -199.2,-115"/>
+            <polygon class="r1" points="0,-180 155.9,-90 155.9,90 0,180 -155.9,90 -155.9,-90"/>
+          </svg>
+          <svg class="core" viewBox="-90 -102 180 204"><use href="#cx-mark" x="-90" y="-102" width="180" height="204"/></svg>
+          <div class="chip c1"><b>#0294</b><br><em>ringing</em></div>
+          <div class="chip c2"><b>#0293</b><br><em>paid</em> $29.40</div>
+          <div class="chip c3"><b>Tote</b><br><em>3 left</em></div>
+        </div>
+      </div>
+      <div class="head"><p class="tag">Built for owners</p><h2>For the people behind the counter.</h2></div>
+      <div class="owners">
+        <div class="owner"><img src="img/owner-cafe.jpg" alt="Smiling café owner behind her counter" loading="lazy"><div><b>Cafés</b><span>Fast line, happy regulars.</span></div></div>
+        <div class="owner"><img src="img/owner-barber.jpg" alt="Barber shop owner leaning on his counter next to a register" loading="lazy"><div><b>Barbers and salons</b><span>Services, products and tips in one sale.</span></div></div>
+        <div class="owner"><img src="img/team.jpg" alt="Restaurant team laughing around a tablet before opening" loading="lazy"><div><b>Restaurants</b><span>Easy enough to learn before the first rush.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="band">
+        <div><h2>Everything you need. Nothing you don't.</h2><p>Built in New York. Live at <span data-cfg="firstCustomer">a New York restaurant</span>.</p></div>
+        <div class="cta"><a class="btn btn-beam" href="#contact">Book a demo</a><a class="btn btn-line" href="#pricing">Pricing</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== INDUSTRIES ===================== -->
+<div data-view="industries" hidden>
+  <header class="page-head"><div class="wrap">
+    <p class="tag">Industries</p>
+    <h1>One register. Any counter.</h1>
+  </div></header>
+  <section class="sec-tight"><div class="wrap"><div class="icards" id="indGrid"></div></div></section>
+  <section class="sec-tight"><div class="wrap"><div class="band"><h2>Don't see yours?</h2><div class="cta"><a class="btn btn-beam" href="#contact">Tell us what you sell</a></div></div></div></section>
+</div>
+
+<!-- ===================== PRICING ===================== -->
+<div data-view="pricing" hidden>
+  <header class="page-head"><div class="wrap">
+    <p class="tag">Pricing</p>
+    <h1>One plan per location.</h1>
+    <p class="lede">The full system. No tiers, no add-ons.</p>
+  </div></header>
+
+  <section class="sec-tight plan"><div class="wrap grid2">
+    <div class="panel">
+      <p class="tag">Software</p>
+      <div class="price-big" id="planPrice">Coming soon<small>Book a demo for a quote.</small></div>
+      <ul style="list-style:none;margin:6px 0 0;padding:0" id="planList"></ul>
+    </div>
+    <div class="panel">
+      <p class="tag">Card payments</p>
+      <div class="price-big" id="ratePrice">In writing<small>Shown before you sign up. Runs on Stripe.</small></div>
+      <ul style="list-style:none;margin:6px 0 0;padding:0" id="payList"></ul>
+    </div>
+  </div></section>
+
+  <section class="sec-tight"><div class="wrap">
+    <div class="head"><p class="tag">Cost check</p><h2>What do you pay now?</h2></div>
+    <div class="calc">
+      <div class="panel">
+        <form id="calcForm" novalidate>
+          <label>Monthly card sales ($)<input id="c-sales" type="number" min="0" step="100" value="30000" inputmode="decimal"></label>
+          <label>Average sale ($)<input id="c-ticket" type="number" min="1" step="1" value="25" inputmode="decimal"></label>
+          <label>Processing rate (%)<input id="c-rate" type="number" min="0" step="0.01" value="2.9" inputmode="decimal"></label>
+          <label>Fee per payment (¢)<input id="c-cents" type="number" min="0" step="1" value="30" inputmode="numeric"></label>
+          <label class="full">Monthly software ($)<input id="c-soft" type="number" min="0" step="1" value="60" inputmode="decimal"></label>
+          <p class="hint">Example values. Use your statement.</p>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="out">
+          <div><span>Payments per month</span><b id="o-tx">0</b></div>
+          <div><span>Processing</span><b id="o-proc">$0</b></div>
+          <div><span>Software</span><b id="o-soft">$0</b></div>
+          <div class="total"><span>Total per month</span><b id="o-tot">$0</b></div>
+          <div><span>Effective rate</span><b id="o-eff">0%</b></div>
+          <p class="us" id="o-us">We'll quote CrateX against this number.<b><a href="#contact" style="color:var(--beam)">Get a quote</a></b></p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec-tight"><div class="wrap">
+    <div class="head"><p class="tag">Questions</p><h2>The fine print.</h2></div>
+    <div class="faq" id="priceFaq"></div>
+  </div></section>
+</div>
+
+<!-- ===================== HARDWARE ===================== -->
+<div data-view="hardware" hidden>
+  <header class="page-head"><div class="wrap">
+    <p class="tag">Hardware</p>
+    <h1>Start small. Add as you grow.</h1>
+  </div></header>
+  <section class="sec-tight hw"><div class="wrap"><div class="hw-hero"><img src="img/hw-future.jpg" alt="Register screen, glass card reader and receipt printer on a navy background" loading="lazy"></div><div class="grid3" id="hwGrid"></div></div></section>
+  <section class="sec-tight"><div class="wrap"><div class="band"><h2>Have hardware already?</h2><div class="cta"><a class="btn btn-beam" href="#contact">Tell us what you have</a></div></div></div></section>
+</div>
+
+<!-- ===================== SWITCH ===================== -->
+<div data-view="switch" hidden>
+  <header class="page-head"><div class="wrap">
+    <p class="tag">Switch</p>
+    <h1>Ask any POS these first.</h1>
+  </div></header>
+  <section class="sec-tight"><div class="wrap"><div class="qa2" id="qaList"></div></div></section>
+  <section class="sec-tight"><div class="wrap">
+    <div class="head"><p class="tag">Moving over</p><h2>Three steps.</h2></div>
+    <div class="grid3 steps">
+      <div class="cell"><h3>Send your catalog</h3><p>An export, a spreadsheet or photos of your menu.</p></div>
+      <div class="cell"><h3>We set it up with you</h3><p>Items, prices, staff and taxes, tested first.</p></div>
+      <div class="cell"><h3>Go live</h3><p>Open your first day ready to sell.</p></div>
+    </div>
+  </div></section>
+  <section class="sec-tight"><div class="wrap"><div class="band"><h2>Ready to compare?</h2><div class="cta"><a class="btn btn-beam" href="#contact">Book a demo</a><a class="btn btn-line" href="#pricing">Check your costs</a></div></div></div></section>
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<div data-view="contact" hidden>
+  <header class="page-head"><div class="wrap">
+    <p class="tag">Contact</p>
+    <h1>See it run your store.</h1>
+  </div></header>
+  <section class="sec-tight"><div class="wrap duo">
+    <div class="panel">
+      <p class="tag">Book a demo</p>
+      <form id="demoForm" novalidate>
+        <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label>Business name<input id="f-biz" name="business" autocomplete="organization" required></label>
+        <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label>Phone (optional)<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label>Store type<select id="f-type" name="type"></select></label>
+        <label>Locations<select id="f-loc" name="locations"><option>1 location</option><option>2 to 5 locations</option><option>6 or more</option></select></label>
+        <label class="full">Current POS (optional)<textarea id="f-msg" name="message"></textarea></label>
+        <button class="btn btn-beam full" type="submit" id="f-send">Request a demo</button>
+        <p class="full" id="formNote" role="status"></p>
+      </form>
+    </div>
+    <div class="panel">
+      <p class="tag">Reach us</p>
+      <ul class="contact-list">
+        <li><span>Email</span><b data-cfg="email">Use the form.</b></li>
+        <li><span>Phone</span><b data-cfg="phone">Leave your number in the form.</b></li>
+        <li><span>Hours</span><b data-cfg="hours">Posted at launch.</b></li>
+        <li><span>Instagram</span><b><a class="ig-link" href="https://www.instagram.com/cratexpos/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>@cratexpos</a></b></li>
+        <li><span>Based in</span><b>New York, NY</b></li>
+      </ul>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===================== LEGAL ===================== -->
+<div data-view="privacy" hidden class="legal">
+  <header class="page-head"><div class="wrap"><p class="tag">Privacy</p><h1>Privacy policy</h1><p class="lede">Last updated: December 14, 2026</p></div></header>
+  <section class="sec-tight"><div class="wrap"><div class="panel">
+    <h3>Who we are</h3>
+    <p>CrateX ("we") makes point-of-sale software for restaurants and shops: the CrateX POS app on tablets, the kitchen display, the owner app, and the CrateX Hub web back office at app.cratexpos.com. Our <a href="/terms/" style="color:var(--beam)">Terms of Service</a> cover how stores use CrateX.</p>
+    <p>Business: CrateX POS, New York, NY</p>
+    <p>Privacy questions: <a href="mailto:privacy@cratexpos.com" style="color:var(--beam)">privacy@cratexpos.com</a></p>
+
+    <h3>Two kinds of people</h3>
+    <ul>
+      <li>Our business customers: store owners, managers, accountants and staff.</li>
+      <li>Their shoppers and diners, who pay at the counter.</li>
+    </ul>
+
+    <h3>What we collect</h3>
+    <ul>
+      <li><strong>Store account:</strong> business name, address, owner name, email and phone.</li>
+      <li><strong>Hub logins:</strong> email and password, plus a two-step authenticator code setup. The password is stored only as a secure hash by our login provider.</li>
+      <li><strong>Staff in the POS:</strong> name, role, a 4-digit PIN (stored only as a secure hash), and an activity log (sign-ins, sales, voids, refunds, discounts, drawer openings) so owners can see who did what.</li>
+      <li><strong>Sales records:</strong> items, prices, discounts, taxes, tips, refunds, time, and how it was paid (card or cash).</li>
+      <li><strong>Delivery and pickup orders:</strong> if a store connects a delivery app such as DoorDash, Uber Eats or Grubhub, we receive those orders from the app: items, prices, taxes, notes, the customer's name, and pickup or delivery details. We use them only to prepare, hand off and support those orders, and to show them in the store's reports.</li>
+      <li><strong>Card payments:</strong> processed by Stripe. Card numbers go straight to Stripe through the card reader. CrateX never sees or stores full card numbers or CVC codes. For payouts, stores give their bank details directly to Stripe, not to us. See <a href="https://stripe.com/privacy" target="_blank" rel="noopener" style="color:var(--beam)">Stripe's privacy policy</a>.</li>
+      <li><strong>Website:</strong> if you use the contact form or email us, we keep what you send us so we can reply. The website uses no advertising or tracking cookies and no analytics.</li>
+      <li><strong>Hub:</strong> uses only the cookies needed to keep you signed in securely.</li>
+    </ul>
+
+    <h3>How we use it</h3>
+    <p>To run the POS and Hub (sales, menu, staff, reports, payouts), to keep accounts secure (two-step sign-in, activity logs, rate limits), for support, and to bill the store's CrateX plan.</p>
+    <p>We may use combined, de-identified data that can't identify any store or person to run and improve CrateX.</p>
+    <p>We do not sell personal information and do not use it for advertising.</p>
+
+    <h3>Who can see it</h3>
+    <ul>
+      <li>Each store's data is kept separate. In the Hub, people only see stores they've been invited to, with a role the owner chooses (owner, manager or accountant).</li>
+      <li>Service providers that run CrateX for us: Supabase (database and logins), Railway (servers), Stripe (payments and payouts) and Google Firebase (delivering app updates to tablets). They handle data only to provide their service.</li>
+      <li>Delivery apps a store connects (such as DoorDash, Uber Eats or Grubhub): we send them order status, menus, prices, item availability and store hours for that store. Each app handles its own customers' data under its own privacy policy.</li>
+      <li>Others, if the law requires it.</li>
+    </ul>
+
+    <h3>Security</h3>
+    <p>Encrypted connections (HTTPS) everywhere, two-step sign-in for the Hub, hashed passwords and PINs, per-store access rules in the database, and activity logs. No system is perfectly secure. If you notice anything wrong, tell us right away.</p>
+
+    <h3>Keeping and deleting data</h3>
+    <p>We keep store data while the store uses CrateX, and after that for as long as needed for taxes, accounting and disputes. A store owner can export much of their data from the CrateX Hub, or ask us to export or delete it. Their staff and customers can ask through the store or contact us.</p>
+
+    <h3>Your choices and rights</h3>
+    <p>You can ask to see, correct or delete your information by emailing <a href="mailto:privacy@cratexpos.com" style="color:var(--beam)">privacy@cratexpos.com</a>. We'll answer within 30 days. Some US states, such as California, give extra rights. We honor them the same way.</p>
+
+    <h3>Children</h3>
+    <p>CrateX is for businesses, not for children under 13.</p>
+
+    <h3>Changes</h3>
+    <p>When this policy changes, we'll update the "Last updated" date. For big changes, we'll tell stores by email or in the CrateX Hub at least 30 days before they take effect.</p>
+  </div></div></section>
+</div>
+<div data-view="terms" hidden class="legal">
+  <header class="page-head"><div class="wrap"><p class="tag">Terms</p><h1>Terms of service</h1><p class="lede"><a href="/terms/" style="color:var(--beam)">Open the terms of service</a></p></div></header>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#home" aria-label="CrateX home" style="padding:0">
+          <svg class="mark" aria-hidden="true"><use href="#cx-mark"/></svg>
+          <svg class="word" aria-hidden="true"><use href="#cx-word" width="100%" height="100%"/></svg>
+        </a>
+        <p>Everything your counter needs. Nothing it doesn't.</p>
+        <div class="social"><a href="https://www.instagram.com/cratexpos/" target="_blank" rel="noopener" aria-label="CrateX on Instagram"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></div>
+      </div>
+      <div><h4>Product</h4><a href="#industries">Industries</a><a href="#hardware">Hardware</a><a href="#pricing">Pricing</a></div>
+      <div><h4>Switch</h4><a href="#switch">Questions to ask</a><a href="#contact">Book a demo</a></div>
+      <div><h4>Company</h4><a href="#contact">Contact</a><a href="https://www.instagram.com/cratexpos/" target="_blank" rel="noopener">Instagram</a><a href="#privacy">Privacy</a><a href="/terms/">Terms</a><a href="/help/doordash/">DoorDash help</a><a id="footLogin" href="https://app.cratexpos.com/login">Client login</a></div>
+    </div>
+    <div class="base"><span>© 2026 CrateX</span><span>New York, NY</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* map the screen UI onto the terminal's glass (corner points measured on the photo, 934 x 1400) */
+  var Q = [[436, 176], [752, 160], [594, 996], [258, 962]], W = 300, H = 760;
+  var frame = document.getElementById("vframe"), scr = document.getElementById("vscreen");
+  if (!frame || !scr) return;
+  function solve(A, b) { var n = 8; for (var i = 0; i < n; i++) { var m = i; for (var r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[m][i])) m = r; var t = A[i]; A[i] = A[m]; A[m] = t; t = b[i]; b[i] = b[m]; b[m] = t; for (var r2 = i + 1; r2 < n; r2++) { var f = A[r2][i] / A[i][i]; for (var c = i; c < n; c++) A[r2][c] -= f * A[i][c]; b[r2] -= f * b[i]; } } var x = new Array(n); for (var i2 = n - 1; i2 >= 0; i2--) { var s = b[i2]; for (var c2 = i2 + 1; c2 < n; c2++) s -= A[i2][c2] * x[c2]; x[i2] = s / A[i2][i2]; } return x; }
+  function fit() {
+    var k = frame.clientWidth / 934, src = [[0, 0], [W, 0], [W, H], [0, H]], A = [], b = [];
+    for (var i = 0; i < 4; i++) { var x = src[i][0], y = src[i][1], u = Q[i][0] * k, v = Q[i][1] * k;
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); }
+    var h = solve(A, b);
+    scr.style.transform = "matrix3d(" + [h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1].join(",") + ")";
+  }
+  fit(); window.addEventListener("resize", fit);
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(frame);
+  var stages = scr.querySelectorAll(".vs-stage"), still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var seq = [[0, 3600], [1, 1300], [2, 2600]], i = 0;
+  function show(n) { stages.forEach(function (s) { s.classList.toggle("on", +s.getAttribute("data-s") === n); }); }
+  if (still) { show(0); return; }
+  (function next() { show(seq[i][0]); setTimeout(function () { i = (i + 1) % seq.length; next(); }, seq[i][1]); })();
+})();
+</script>
+<script>
+/* =====================================================================
+   CONFIG: fill in your real details. Anything left null shows an
+   honest "coming soon / ask us" on the site instead of a made-up value.
+   ===================================================================== */
+var CONFIG = {
+  email: "hello@cratexpos.com",
+  phone: null,            // e.g. "(212) 555-0100"
+  hours: null,            // e.g. "Every day, 8am to 11pm ET"
+  loginUrl: "https://app.cratexpos.com/login", // CrateX Hub (client back office)
+  formEndpoint: null,     // e.g. a Formspree / Basin URL that accepts POST
+  firstCustomer: "Cravin Crispy",
+  pricing: { monthly: null, ratePct: null, perTxCents: null },  // e.g. 59, 2.7, 10
+  answers: {
+    contract: null,       // e.g. "Month to month"
+    prices: null,         // e.g. "Yes, on this site"
+    payments: "Stripe. Rate shown before you sign.",
+    offline: null,
+    data: null,
+    support: null
+  },
+  hardware: { register: null, reader: "Stripe Reader S700, Stripe Reader M2 and Tap to Pay", printer: null, drawer: null, scanner: null, kds: null }
+};
+
+if (location.hash === "#terms") location.replace("/terms/"); window.addEventListener("hashchange", function () { if (location.hash === "#terms") location.replace("/terms/"); });
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var money = function (n) { return "$" + n.toFixed(2); };
+  var usd0 = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+
+  document.querySelectorAll("[data-cfg]").forEach(function (el) {
+    var k = el.getAttribute("data-cfg"), v = CONFIG[k];
+    if (!v) return;
+    if (k === "email") el.innerHTML = '<a href="mailto:' + v + '">' + v + "</a>";
+    else if (k === "phone") el.innerHTML = '<a href="tel:' + v.replace(/[^\d+]/g, "") + '">' + v + "</a>";
+    else el.textContent = v;
+  });
+  if (CONFIG.loginUrl) { var lg = $("loginLink"); lg.href = CONFIG.loginUrl; lg.hidden = false; $("footLogin").href = CONFIG.loginUrl; } else { $("footLogin").hidden = true; }
+
+  /* ---------- headline cycles Ring > Pay > Done ---------- */
+  var verbs = $("verbs").children;
+  function stage(n) { for (var j = 0; j < verbs.length; j++) verbs[j].classList.toggle("on", still || j === n); }
+  var s = 0; stage(0);
+  if (!still) setInterval(function () { s = (s + 1) % 3; stage(s); }, 1900);
+
+  /* ---------- store types ---------- */
+  var STORES = [
+    { name: "Retail shop", short: "Retail", img: "retail", food: false, blurb: "Boutiques, gifts and every shop with a shelf.",
+      feats: ["Scan or tap", "Live stock counts", "Low-stock alerts"],
+      start: [0, 1, 3], items: [["T-shirt", 24.00], ["Canvas tote", 18.00], ["Ceramic mug", 14.00], ["Sticker pack", 5.00], ["Candle", 22.00], ["Gift card", 25.00]] },
+    { name: "Café or bakery", short: "Café", img: "bakery", food: true, blurb: "Coffee bars, bakeries and tea shops.",
+      feats: ["Best sellers one tap away", "Orders to the bar", "Tips on screen"],
+      start: [0, 0, 2], items: [["Latte", 4.75], ["Cold brew", 4.25], ["Croissant", 3.95], ["Bagel", 3.50], ["Cookie", 2.75], ["Drip coffee", 3.00]] },
+    { name: "Restaurant", short: "Restaurant", img: "pizza", food: true, blurb: "Counter service, takeout and dine-in.",
+      feats: ["Kitchen screen tickets", "Sold-out switch", "Modifiers and notes"],
+      start: [0, 0, 3, 5], items: [["Crispy Sandwich", 9.50], ["Tenders (5)", 11.00], ["Wings (8)", 13.50], ["Fries", 4.25], ["Slaw", 3.50], ["Lemonade", 3.75]] },
+    { name: "Salon or service", short: "Salon", img: "salon", food: false, blurb: "Hair, nails, barbers and spas.",
+      feats: ["Services and products together", "Staff PINs", "Tips by stylist"],
+      start: [0, 4], items: [["Haircut", 35.00], ["Color", 85.00], ["Blowout", 40.00], ["Beard trim", 20.00], ["Hair oil", 18.00], ["Shampoo add-on", 10.00]] },
+    { name: "Grocery or convenience", short: "Grocery", img: "grocery", food: false, blurb: "Bodegas, markets and corner stores.",
+      feats: ["Scan-first checkout", "Reorder points", "Cash and card"],
+      start: [0, 1, 4], items: [["Milk 1/2 gal", 4.29], ["Eggs (12)", 3.99], ["Bread", 3.49], ["Coffee beans", 12.99], ["Orange juice", 5.49], ["Chips", 2.29]] },
+    { name: "Food truck or pop-up", short: "Food truck", img: "truck", food: true, blurb: "Trucks, carts and weekend stands.",
+      feats: ["One tablet does it all", "Pickup numbers", "Tap at the window"],
+      start: [0, 0, 1, 4], items: [["Tacos (2)", 7.00], ["Burrito", 11.00], ["Quesadilla", 9.00], ["Chips & salsa", 3.50], ["Horchata", 4.00], ["Soda", 2.00]] }
+  ];
+
+  STORES.forEach(function (st, k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = st.name; b.setAttribute("aria-pressed", k === 0 ? "true" : "false");
+    b.addEventListener("click", function () { pick(k); });
+    $("chips").appendChild(b);
+  });
+
+  /* ---------- register ---------- */
+  var TAX = 0.08875, store = STORES[0], order = {}, ordNo = 294, open = 3, sent = false;
+  function pick(k) {
+    store = STORES[k]; order = {}; sent = false;
+    [].forEach.call($("chips").children, function (b, i) { b.setAttribute("aria-pressed", i === k ? "true" : "false"); });
+    $("storeName").textContent = store.short;
+    $("keys").innerHTML = "";
+    store.items.forEach(function (m, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "key";
+      b.innerHTML = m[0] + "<span>" + m[1].toFixed(2) + "</span>";
+      b.addEventListener("click", function () { add(i, true); });
+      $("keys").appendChild(b);
+    });
+    $("fire").textContent = store.food ? "Send to kitchen" : "Hold sale";
+    $("openLbl").textContent = store.food ? "open tickets" : "sales on hold";
+    store.start.forEach(function (i) { order[i] = (order[i] || 0) + 1; });
+    render(-1); $("status").textContent = "Ready";
+  }
+  function add(i, fresh) { sent = false; order[i] = (order[i] || 0) + 1; render(fresh ? i : -1); $("status").textContent = "Ready"; }
+  function render(newIdx) {
+    var lines = $("lines"), sub = 0, any = false; lines.innerHTML = "";
+    store.items.forEach(function (m, i) {
+      if (!order[i]) return; any = true; sub += order[i] * m[1];
+      var li = document.createElement("li"); if (i === newIdx) li.className = "new";
+      li.innerHTML = '<span class="q">' + order[i] + '×</span><span>' + m[0] + '</span><span class="p">' + (order[i] * m[1]).toFixed(2) + "</span>";
+      lines.appendChild(li);
+    });
+    if (!any) lines.innerHTML = '<li style="display:block" class="empty">Tap an item to start.</li>';
+    var tax = Math.round(sub * TAX * 100) / 100;
+    $("sub").textContent = money(sub); $("tax").textContent = money(tax); $("tot").textContent = money(sub + tax);
+    $("charge").textContent = any ? "Charge " + money(sub + tax) : "Charge";
+    $("charge").disabled = !any; $("fire").disabled = !any;
+    $("ordNo").textContent = "Sale #" + ("0000" + ordNo).slice(-4); $("open").textContent = open;
+  }
+  $("fire").addEventListener("click", function () {
+    if (sent) return; sent = true; open += 1; $("open").textContent = open;
+    $("status").textContent = store.food ? "Sent to kitchen" : "Sale on hold";
+  });
+  $("charge").addEventListener("click", function () {
+    var btn = $("charge"); btn.classList.add("ok"); btn.textContent = "Approved"; btn.disabled = true; $("fire").disabled = true;
+    $("status").textContent = "Paid · receipt sent";
+    setTimeout(function () { btn.classList.remove("ok"); order = {}; ordNo += 1; sent = false; render(-1); $("status").textContent = "Ready"; }, 1600);
+  });
+  pick(0);
+
+  function toTry() { $("tryReg").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); }
+  $("goTry").addEventListener("click", toTry);
+
+  /* ---------- industry photo cards ---------- */
+  function card(st, k, full) {
+    var d = document.createElement("article"); d.className = "icard";
+    d.innerHTML = (full ? '<figure><img src="img/' + st.img + '.jpg" alt="' + st.name + ' counter with a CrateX-style register" loading="lazy"></figure>' : '') +
+      '<div class="body"><h3>' + st.name + "</h3>" + (full ? "<p>" + st.blurb + "</p><ul>" + st.feats.map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul>" : "") +
+      '<button type="button" class="btn btn-line go">Try it</button></div>';
+    d.querySelector(".go").addEventListener("click", function () {
+      pick(k);
+      if (location.hash && location.hash !== "#home") location.hash = "home"; else show("home");
+      setTimeout(toTry, 60);
+    });
+    return d;
+  }
+  STORES.forEach(function (st, k) { $("homeInd").appendChild(card(st, k, false)); $("indGrid").appendChild(card(st, k, true)); });
+
+  /* ---------- pricing ---------- */
+  var P = CONFIG.pricing;
+  var row = function (t) { return '<li style="padding:12px 0;border-top:1px solid var(--line);color:var(--mute)"><span style="color:var(--beam)">✓</span>&nbsp; ' + t + "</li>"; };
+  $("planList").innerHTML = ["Unlimited registers", "Inventory and alerts", "Catalog and modifiers", "Staff PINs", "Sales reports"].map(row).join("");
+  $("payList").innerHTML = ["Card, tap and cash", "Your own Stripe account", "Payouts to your bank"].map(row).join("");
+  if (P.monthly) $("planPrice").innerHTML = "$" + P.monthly + "<small>per location, per month</small>";
+  if (P.ratePct) $("ratePrice").innerHTML = P.ratePct + "% + " + (P.perTxCents || 0) + "¢<small>per card payment, through Stripe</small>";
+  [
+    ["What's included?", "Everything for one location: registers, inventory, staff, reports and payments."],
+    ["Setup fees?", "Any one-time cost is in your written quote before you sign."],
+    ["What do card payments cost?", P.ratePct ? P.ratePct + "% + " + (P.perTxCents || 0) + "¢ per payment, through Stripe." : "Your rate is shown before you sign up. Payments run on Stripe."],
+    ["When do I get paid?", "Stripe pays card sales out to your bank. We walk you through the schedule at setup."]
+  ].forEach(function (q) { var d = document.createElement("details"); d.innerHTML = "<summary>" + q[0] + "</summary><p>" + q[1] + "</p>"; $("priceFaq").appendChild(d); });
+
+  function calc() {
+    var n = function (id) { var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; };
+    var sales = n("c-sales"), ticket = Math.max(n("c-ticket"), 1), rate = n("c-rate"), cents = n("c-cents"), soft = n("c-soft");
+    var tx = Math.round(sales / ticket), proc = sales * rate / 100 + tx * cents / 100, tot = proc + soft;
+    $("o-tx").textContent = tx.toLocaleString("en-US");
+    $("o-proc").textContent = usd0(proc); $("o-soft").textContent = usd0(soft); $("o-tot").textContent = usd0(tot);
+    $("o-eff").textContent = sales ? (tot / sales * 100).toFixed(2) + "%" : "0%";
+    if (P.monthly && P.ratePct != null) {
+      var ours = P.monthly + sales * P.ratePct / 100 + tx * (P.perTxCents || 0) / 100, diff = tot - ours;
+      $("o-us").innerHTML = "On CrateX: about " + usd0(ours) + " a month.<b>" + (diff > 0 ? "You keep " + usd0(diff) + " a month" : "Talk to us about your volume") + "</b>";
+    }
+  }
+  ["c-sales", "c-ticket", "c-rate", "c-cents", "c-soft"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  $("calcForm").addEventListener("submit", function (e) { e.preventDefault(); });
+  calc();
+
+  /* ---------- hardware ---------- */
+  var IC = {
+    register: '<rect x="10" y="8" width="44" height="30" rx="4"/><path d="M26 38l-4 14h20l-4-14M18 52h28"/>',
+    reader: '<rect x="18" y="6" width="28" height="50" rx="6"/><rect x="24" y="12" width="16" height="12" rx="2"/><path d="M26 32h4M34 32h4M26 39h4M34 39h4M26 46h4M34 46h4"/>',
+    printer: '<path d="M18 22V8h28v14"/><rect x="8" y="22" width="48" height="22" rx="4"/><path d="M18 36h28v20H18z"/><path d="M24 44h16M24 50h10"/>',
+    drawer: '<rect x="6" y="18" width="52" height="30" rx="4"/><path d="M6 30h52M26 38h12"/>',
+    scanner: '<path d="M14 10h22a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-6l-4 24h-8l2-24h-6a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z"/><path d="M42 16l16-6M42 20h16M42 24l16 6"/>',
+    kds: '<rect x="6" y="8" width="52" height="34" rx="4"/><path d="M16 18h10M16 24h10M16 30h6M34 18h10M34 24h10M34 30h6M32 42v10M22 52h20"/>'
+  };
+  [["register", "Register screen", "Ring sales at the counter or in hand."],
+   ["reader", "Card reader", "Chip, tap and swipe."],
+   ["printer", "Receipt printer", "Or send receipts by text and email."],
+   ["drawer", "Cash drawer", "Opens with the sale."],
+   ["scanner", "Barcode scanner", "Scan straight onto the sale."],
+   ["kds", "Kitchen display", "Tickets for the kitchen or bar."]].forEach(function (h) {
+    var d = document.createElement("div"); d.className = "cell"; var m = CONFIG.hardware[h[0]];
+    d.innerHTML = '<svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[h[0]] + "</svg><h3>" + h[1] + "</h3><p>" + h[2] + "</p>" + (m ? '<p class="models"><b>Works with:</b> ' + m + "</p>" : "");
+    $("hwGrid").appendChild(d);
+  });
+
+  /* ---------- switch ---------- */
+  var A = CONFIG.answers, ask = '<a href="#contact">Ask us</a>';
+  [["How long is the contract?", A.contract], ["Are prices public?", A.prices], ["Who processes payments?", A.payments],
+   ["Can I sell when the internet drops?", A.offline], ["Can I export my data and leave?", A.data], ["How fast is support?", A.support]]
+    .forEach(function (q) { var d = document.createElement("div"); d.innerHTML = "<b>" + q[0] + "</b>" + (q[1] ? '<span class="yes">' + q[1] + "</span>" : "<span>" + ask + "</span>"); $("qaList").appendChild(d); });
+
+  /* ---------- contact form ---------- */
+  $("f-type").innerHTML = STORES.map(function (s) { return "<option>" + s.name + "</option>"; }).join("") + "<option>Something else</option>";
+  $("demoForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, note = $("formNote"); note.classList.remove("ok-note");
+    if (!f.name.value.trim() || !f.business.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value)) { note.textContent = "Add your name, business and a valid email."; return; }
+    if (!CONFIG.formEndpoint) {
+      if (!CONFIG.email) { note.textContent = "This form isn't connected yet, so nothing was sent."; return; }
+      var lines = []; Array.prototype.forEach.call(f.elements, function (el) { if (el.name && el.value && el.type !== "submit") lines.push(({name:"Name",business:"Business",email:"Email",phone:"Phone",type:"Store type",locations:"Locations",message:"Current POS"}[el.name] || el.name) + ": " + el.value); });
+      window.location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("CrateX demo request: " + f.business.value.trim()) + "&body=" + encodeURIComponent(lines.join("\n"));
+      note.textContent = "Your email app should open with this filled in. Press send there. Or email " + CONFIG.email + "."; return;
+    }
+    var btn = $("f-send"); btn.disabled = true; note.textContent = "Sending…";
+    fetch(CONFIG.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(f) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); note.classList.add("ok-note"); note.textContent = "Sent. We'll be in touch."; f.reset(); })
+      .catch(function () { note.textContent = "That didn't go through. Try again."; })
+      .then(function () { btn.disabled = false; });
+  });
+
+  /* ---------- router ---------- */
+  var VIEWS = ["home", "industries", "pricing", "hardware", "switch", "contact", "privacy", "terms"];
+  var TITLES = { home: "CrateX | Everything your counter needs", industries: "Industries | CrateX", pricing: "Pricing | CrateX", hardware: "Hardware | CrateX", "switch": "Switch to CrateX", contact: "Contact | CrateX", privacy: "Privacy | CrateX", terms: "Terms | CrateX" };
+  var views = document.querySelectorAll("[data-view]"), first = true;
+  function show(v) {
+    views.forEach(function (el) { el.hidden = el.getAttribute("data-view") !== v; });
+    document.querySelectorAll("#mainNav a").forEach(function (a) { if (a.getAttribute("href") === "#" + v && !a.classList.contains("btn")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.title = TITLES[v];
+    $("nav").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", "false");
+    if (!first) window.scrollTo(0, 0);
+    first = false;
+  }
+  function route() { var h = location.hash.slice(1); show(VIEWS.indexOf(h) >= 0 ? h : "home"); }
+  window.addEventListener("hashchange", route);
+  route();
+  $("menuBtn").addEventListener("click", function () { var o = $("nav").classList.toggle("open"); this.setAttribute("aria-expanded", o ? "true" : "false"); });
+})();
+</script>
+</body>
+</html>
